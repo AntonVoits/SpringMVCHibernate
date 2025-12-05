@@ -1,5 +1,6 @@
 package web.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -7,51 +8,53 @@ import web.models.User;
 import web.service.UserService;
 
 @Controller
-@RequestMapping("/users")
+@RequestMapping("/")
 public class UserController {
 
-    private final UserService userService;
-
-    public UserController(UserService userService) {this.userService = userService;}
+    @Autowired
+    private UserService userService;
 
     @GetMapping()
-    public String allUsers(Model model) {
-        model.addAttribute("users", userService.listUsers());
+    public String getUsers(Model model) {
+        model.addAttribute("users", userService.getAllUsers());
         return "users";
     }
 
-    @GetMapping(params = "id")
-    public String getUser(@RequestParam(value = "id") int id, Model model) {
-        model.addAttribute("user", userService.getUserById(id));
-        return "showUser";
+    @GetMapping("/addUser")
+    public String addUser(Model model) {
+        model.addAttribute("user", new User());
+        return "addUser";
     }
 
-    @GetMapping("/new")
-    public String newUser(@ModelAttribute("user") User user) {
-        return "new";
+    @PostMapping("/saveUser")
+    public String saveUser(@ModelAttribute("user") User user) {
+        userService.saveUser(user);
+        return "redirect:/";
     }
 
-    @PostMapping()
-    public String createUser(@ModelAttribute("user") User user) {
-        userService.addUser(user);
-        return "redirect:/users";
-    }
-
-    @GetMapping(value = {"/edit"}, params = "id")
-    public String editUser(@RequestParam(value = "id") int id, Model model) {
-        model.addAttribute("user", userService.getUserById(id));
-        return "editUser";
-    }
-
-    @PostMapping(value = {"/"}, params = "id")
-    public String updateUser(@RequestParam(value = "id") int id, @ModelAttribute("user") User user) {
-        userService.updateUser(id, user);
-        return "redirect:/users";
-    }
-
-    @DeleteMapping(value = {"/"}, params = "id")
-    public String deleteUser(@RequestParam(value = "id") int id) {
+    @PostMapping("/deleteUser")
+    public String deleteUser(@RequestParam("id") Long id) {
         userService.deleteUser(id);
-        return "redirect:/users";
+        return "redirect:/";
+    }
+
+    @GetMapping("/select")
+    public String selectUser(Model model) {
+        model.addAttribute("users", userService.getAllUsers());
+        return "update";
+    }
+
+    @GetMapping("/updateUser")
+    public String updateUser(@RequestParam("id") Long id, Model model) {
+        User selectedUser = userService.getUserById(id);
+        model.addAttribute("users", userService.getAllUsers());
+        model.addAttribute("selectedUser", selectedUser);
+        return "update";
+    }
+
+    @PostMapping("saveUpdate")
+    public String saveUpdatedUser(@ModelAttribute User user) {
+        userService.updateUser(user);
+        return "redirect:/";
     }
 }

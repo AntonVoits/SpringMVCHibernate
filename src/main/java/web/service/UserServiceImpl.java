@@ -1,5 +1,6 @@
 package web.service;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import web.dao.UserDao;
@@ -9,40 +10,36 @@ import java.util.List;
 
 @Service
 public class UserServiceImpl implements UserService {
+    @Autowired
+    private UserDao userDao;
 
-    private final UserDao userDao;
-
-    public UserServiceImpl(UserDao userDao) {
-        this.userDao = userDao;
+    @Override
+    @Transactional(readOnly = true)
+    public List<User> getAllUsers() {
+        return userDao.getAllUsers();
     }
 
-    @Transactional
     @Override
-    public List<User> listUsers() {
-        return userDao.listUsers();
+    @Transactional
+    public void saveUser(User user) {
+        userDao.saveUser(user);
     }
 
-    @Transactional
     @Override
-    public User getUserById(int id) {
+    @Transactional
+    public User getUserById(long id) {
         return userDao.getUserById(id);
     }
 
-    @Transactional
     @Override
-    public void addUser(User user) {
-        userDao.addUser(user);
-    }
-
     @Transactional
-    @Override
-    public void updateUser(int id, User user) {
-        userDao.updateUser(id, user);
-    }
-
-    @Transactional
-    @Override
-    public void deleteUser(int id) {
+    public void deleteUser(long id) {
         userDao.deleteUser(id);
+    }
+
+    @Override
+    @Transactional
+    public void updateUser(User user) {
+        userDao.updateUser(user);
     }
 }
