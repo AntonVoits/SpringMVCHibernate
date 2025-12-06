@@ -16,7 +16,7 @@
   </properties>
 
   <dependencies>
-    <!--  ================================== Spring MVC ==========================================-->
+
     <dependency>
       <groupId>org.springframework</groupId>
       <artifactId>spring-webmvc</artifactId>
@@ -30,7 +30,6 @@
       <scope>provided</scope>
     </dependency>
 
-    <!-- https://mvnrepository.com/artifact/javax.annotation/javax.annotation-api -->
     <dependency>
       <groupId>javax.annotation</groupId>
       <artifactId>javax.annotation-api</artifactId>
@@ -43,7 +42,6 @@
       <version>3.0.15.RELEASE</version>
     </dependency>
 
-    <!--  ================================== Entity Manager ==========================================-->
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter</artifactId>
@@ -73,7 +71,7 @@
       <artifactId>spring-data-jpa</artifactId>
       <version>2.5.6</version>
     </dependency>
-    <!--  ================================== Hibernate ==========================================-->
+
     <dependency>
       <groupId>mysql</groupId>
       <artifactId>mysql-connector-java</artifactId>
@@ -104,7 +102,6 @@
       <version>5.3.14</version>
     </dependency>
 
-    <!--  ==================================  ==========================================-->
   </dependencies>
   <build>
     <finalName>MVC_Hibernate_Project</finalName>
